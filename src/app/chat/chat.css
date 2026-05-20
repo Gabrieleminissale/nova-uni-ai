@@ -559,3 +559,12 @@ body.chat-route, body.chat-route html { height: 100%; overflow: hidden; }
   .prompt-grid { grid-template-columns: 1fr; }
 }
 .sb-toggle { display: none; }
+
+/* ===== Collasso sidebar (desktop) ===== */
+@media (min-width: 881px) {
+  /* una sola colonna a tutta larghezza per il contenuto principale */
+  .app.sb-collapsed { grid-template-columns: 1fr; }
+  .app.sb-collapsed .sb { display: none; }
+  /* quando collassata, mostra il bottone per riaprirla nella barra in alto */
+  .app.sb-collapsed .sb-toggle { display: inline-grid; }
+}

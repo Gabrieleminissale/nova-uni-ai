@@ -40,10 +40,10 @@ const BrandLogo = () => (
 
 /* ===== Suggested prompts ===== */
 const PROMPTS = [
-  { tag: "/esami",      q: "Quanti CFU mi servono per iscrivermi all'esame di Diritto Commerciale?" },
+  { tag: "/esami",      q: "Come funziona la room tour?" },
   { tag: "/pagamenti",  q: "Quando scade la prossima rata e come la pago?" },
   { tag: "/tesi",       q: "Sono al 60% dei CFU: posso già scegliere il relatore?" },
-  { tag: "/didattica",  q: "Come recupero le lezioni in differita di Macroeconomia?" },
+  { tag: "/didattica",  q: "Come funziona la didattica sincrona per Pegaso?" },
 ];
 
 /* ===== Helper: etichetta gruppo per data ===== */
@@ -277,7 +277,7 @@ const Composer = ({ onSend, busy }) => {
         </div>
       </div>
       <div className="composer-foot">
-        nova-uni-ai può commettere errori · verifica sempre con la segreteria del Polo per atti ufficiali
+        nova-uni-ai può commettere errori · verifica sempre con il Polo per atti ufficiali
       </div>
     </>
   );
@@ -292,8 +292,14 @@ export default function ChatPage() {
   const [conversations, setConversations] = useState([]); // lista sidebar
   const [messages, setMessages] = useState([]);
   const [thinking, setThinking] = useState(false);
-  const [sbOpen, setSbOpen] = useState(false);
+  const [sbOpen, setSbOpen] = useState(false);       // drawer mobile aperto
+  const [collapsed, setCollapsed] = useState(false); // sidebar collassata (desktop)
   const scrollerRef = useRef(null);
+
+  // Apre la sidebar: su mobile apre il drawer, su desktop la ri-espande
+  const openSidebar = () => { setSbOpen(true); setCollapsed(false); };
+  // Chiude la sidebar: su mobile chiude il drawer, su desktop la collassa
+  const closeSidebar = () => { setSbOpen(false); setCollapsed(true); };
 
   // Helper: chiamata autenticata
   const authedFetch = async (url, opts = {}) => {
@@ -498,19 +504,19 @@ export default function ChatPage() {
   }
 
   return (
-    <div className="app">
+    <div className={`app ${collapsed ? "sb-collapsed" : ""}`}>
       <Sidebar
         conversations={conversations}
         activeId={activeId}
         onSelect={selectConvo}
         onNew={newChat}
         open={sbOpen}
-        onClose={() => setSbOpen(false)}
+        onClose={closeSidebar}
       />
       <main className="main">
         <div className="main-top">
           <div className="main-top-left">
-            <button className="icon-btn sb-toggle" onClick={() => setSbOpen(true)} aria-label="Menu">
+            <button className="icon-btn sb-toggle" onClick={openSidebar} aria-label="Apri menu">
               <Icon name="menu" size={16}/>
             </button>
             <div className="main-title">{currentTitle}</div>
