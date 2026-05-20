@@ -33,6 +33,16 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# Firebase admin service account (chiave privata, MAI committare)
+firebase-admin-key.json
+*-firebase-adminsdk-*.json
+serviceAccount*.json
+firebase-admin-base64.txt
+
+# istruzioni per agenti AI (solo locali, non su GitHub)
+AGENTS.md
+CLAUDE.md
+
 # vercel
 .vercel
 
